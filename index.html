@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant - Hitta ditt nästa boende i Norden</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="logo" onclick="goToHome()">Tenant</a> 
+        <nav>
+            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Meny">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-content">
+            <button class="close-btn" onclick="toggleMenu()">&times;</button>
+            <section class="menu-section">
+                <h3 class="toggle-country" id="countryToggle">
+                    Land / Språk 
+                    <i class="fas fa-chevron-down"></i>
+                </h3>
+                <ul class="country-selector" id="countryList">
+                    <li data-country="SE">🇸🇪 Sverige</li>
+                    <li data-country="NO">🇳🇴 Norge</li>
+                    <li data-country="DK">🇩🇰 Danmark</li>
+                    <li data-country="FI">🇫🇮 Finland</li>
+                    <li data-country="IS">🇮🇸 Island</li>
+                </ul>
+            </section>
+            <section class="menu-section">
+                <a href="login_selection.html" class="menu-link primary-link" id="loginLink">Logga in</a>
+                <a href="register.html" class="menu-link secondary-link" id="registerLink">Registrera dig</a>
+                <a href="partners.html" class="menu-link" id="partnersLink">Samarbetspartners</a>
+                <a href="about.html" class="menu-link" id="aboutLink">Om oss</a>
+                <a href="news.html" class="menu-link" id="newsLink">Nyheter</a>
+            </section>
+        </div>
+    </aside>
+
+    <section class="hero-slider" id="adSlider"> 
+        <h2 class="slider-title" id="sliderTitle">⭐ Hitta ditt nästa drömboende idag!</h2>
+        <div class="slider-container">
+            <div class="slider-item ad-slide" data-bg="https://picsum.photos/1400/800?random=1">
+                <div class="slide-content">
+                    <span class="slide-tag">SPECIALERBJUDANDE</span>
+                    <h3>Nyproduktion i Göteborg</h3>
+                    <p>Först till kvarn! Unika ettor med balkong.</p>
+                    <a href="#" class="slide-btn">Se projekt</a>
+                </div>
+            </div>
+            <div class="slider-item ad-slide" data-bg="https://picsum.photos/1400/800?random=2">
+                <div class="slide-content">
+                    <span class="slide-tag">INVESTERA</span>
+                    <h3>Bli uthyrare på Tenant</h3>
+                    <p>Enkelt & säkert. Nå tusentals hyresgäster.</p>
+                    <a href="landlord_dashboard.html" class="slide-btn">Läs mer</a>
+                </div>
+            </div>
+            <div class="slider-item ad-slide" data-bg="https://picsum.photos/1400/800?random=3">
+                <div class="slide-content">
+                    <span class="slide-tag">DRÖMHUS</span>
+                    <h3>Fantastisk villa i Oslo</h3>
+                    <p>Modern design, nära naturen. Tillgänglig nu.</p>
+                    <a href="#" class="slide-btn">Boka visning</a>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots"></div>
+    </section>
+
+    <div class="page-layout-container">
+        
+        <section class="search-form-section sidebar-search-box">
+            <form class="main-search-form vertical-form" id="mainSearchForm">
+                <h2 class="search-box-title">Sök Boende</h2>
+                <div class="search-input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" placeholder="Stad, adress eller område..." class="search-main-input" id="searchInput">
+                </div>
+                <div class="filter-group">
+                    <label for="propertyType">Boendetyp:</label>
+                    <select id="propertyType">
+                        <option value="all">Alla typer</option>
+                        <option value="apartment">Lägenhet</option>
+                        <option value="house">Hus</option>
+                        <option value="room">Rum</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="minSize">Min. yta (kvm):</label>
+                    <input type="number" id="minSize" min="10" placeholder="Min.">
+                </div>
+                <div class="filter-group price-filter">
+                    <label for="minPrice">Prisintervall (SEK/mån):</label>
+                    <input type="number" id="minPrice" min="1000" placeholder="Min pris">
+                    <input type="number" id="maxPrice" max="50000" placeholder="Max pris">
+                </div>
+                <button type="submit" class="search-btn"><i class="fas fa-search"></i> Sök Nu</button>
+            </form>
+        </section>
+
+        <main class="listing-main-content">
+            <section class="listing-grid-section">
+                <h2 class="section-header">Lediga Boenden</h2>
+                <div class="listing-grid" id="listingGrid">
+                    </div>
+                <button class="load-more-btn">Visa Fler Boenden</button>
+            </section>
+            
+            <section class="upcoming-listings-section">
+                <h2 class="section-header">Kommande Boenden</h2>
+                <div class="listing-grid" id="upcomingGrid">
+                    <div class="listing-card upcoming-card">
+                        <div class="card-image-placeholder">Snart Ledig</div>
+                        <div class="card-info">
+                            <h3>Liten etta, Stockholm</h3>
+                            <p class="card-details">35 kvm | Vasastan</p>
+                            <p class="card-price">Info kommer</p>
+                        </div>
+                    </div>
+                    <div class="listing-card upcoming-card">
+                        <div class="card-image-placeholder">Snart Ledig</div>
+                        <div class="card-info">
+                            <h3>4:a med havsutsikt, Malmö</h3>
+                            <p class="card-details">120 kvm | Västra Hamnen</p>
+                            <p class="card-price">Info kommer</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section"><h4>Tenant</h4><ul><li><a href="about.html" id="footerAbout">Om oss</a></li><li><a href="news.html" id="footerNews">Nyheter & Blogg</a></li><li><a href="#">Lediga Jobb</a></li><li><a href="#">Kontakta Oss</a></li></ul></div>
+            <div class="footer-section"><h4>Hjälp & Support</h4><ul><li><a href="#">Vanliga Frågor (FAQ)</a></li><li><a href="#">Användarvillkor</a></li><li><a href="#">Integritetspolicy</a></li><li><a href="#">Trust & Säkerhet</a></li></ul></div>
+            <div class="footer-section"><h4>För Uthyrare</h4><ul><li><a href="landlord_dashboard.html" id="footerDashboard">Kontrollpanel</a></li><li><a href="#">Priser & Paket</a></li><li><a href="#">Lägg ut Annons</a></li></ul></div>
+            <div class="footer-section"><h4>Följ Oss</h4><div class="social-icons"><a href="#" aria-label="Länk till Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Länk till Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Länk till LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Tenant | Alla rättigheter reserverade i Norden.
+        </div>
+    </footer>
+
+    <script src="script.js"></script> 
+    
+    <script>
+        // Funktioner från tidigare sessioner
+        function goToHome() { console.log('Going to home'); }
+        document.getElementById('hamburgerBtn').addEventListener('click', toggleMenu);
+        function toggleMenu() {
+            const sidebarMenu = document.getElementById('sidebarMenu');
+            sidebarMenu.classList.toggle('open');
+        }
+        document.getElementById('countryToggle').addEventListener('click', function() {
+            document.getElementById('countryList').classList.toggle('show');
+            this.querySelector('i').classList.toggle('fa-chevron-up');
+            this.querySelector('i').classList.toggle('fa-chevron-down');
+        });
+
+        // Automatisk Bildrulle (Reklambilds rulle)
+        const adSlider = document.getElementById('adSlider');
+        const sliderContainer = adSlider.querySelector('.slider-container');
+        const slides = adSlider.querySelectorAll('.ad-slide');
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+
+        // Skapa navigationsprickar
+        const dotsContainer = adSlider.querySelector('.slider-dots');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                currentIndex = i;
+                updateSlider();
+            });
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = adSlider.querySelectorAll('.dot');
+
+        // Funktion för att uppdatera bilden
+        function updateSlider() {
+            const offset = -currentIndex * 100;
+            sliderContainer.style.transform = `translateX(${offset}%)`;
+
+            // Uppdatera prickar
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        // Funktion för automatisk växling
+        function autoSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+
+        // Sätt en intervall för automatisk växling (t.ex. var 5:e sekund)
+        setInterval(autoSlide, 5000); 
+
+        // Sätt bakgrundsbilder från data-attributet (för att hantera simulerade bilder i CSS)
+        slides.forEach(slide => {
+            const url = slide.getAttribute('data-bg');
+            if (url) {
+                 // Använd CSS för att lägga till bakgrund, men JS säkerställer att det blir rätt
+                 slide.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('${url}')`;
+                 slide.style.backgroundSize = 'cover';
+                 slide.style.backgroundPosition = 'center';
+            }
+        });
+        
+        // Initial uppdatering
+        updateSlider();
+
+    </script>
+</body>
+</html>

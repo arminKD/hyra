@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant - Skapa Konto</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Specifik styling för en ren och proffsig registreringssida */
+        .register-container { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 85vh; padding: 40px 20px; }
+        .register-box { background-color: var(--color-background); padding: 40px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); width: 100%; max-width: 550px; text-align: center; }
+        .register-box h1 { color: var(--color-primary-dark); margin-bottom: 10px; font-size: 2rem; }
+        .register-box p.subtitle { color: #666; margin-bottom: 30px; }
+
+        /* Steg 1: Rollval */
+        .form-section h2 { font-size: 1.4rem; color: #555; margin-bottom: 20px; text-align: left; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .role-selection { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+        .role-option { flex: 1; padding: 20px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: all 0.2s; background-color: var(--color-white); }
+        .role-option:hover { border-color: var(--color-primary); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .role-option.selected { border-color: var(--color-primary-dark); background-color: #e6f7e6; }
+        .role-option i { font-size: 2rem; color: var(--color-primary-dark); margin-bottom: 10px; }
+        .role-option h3 { margin: 0; font-size: 1.2rem; }
+
+        /* Form Detaljer */
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #444; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        .register-btn { width: 100%; padding: 15px; background-color: var(--color-primary-dark); color: var(--color-white); border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background-color 0.3s; margin-top: 20px; }
+        .register-btn:hover { background-color: #55a055; }
+        .login-link { display: block; margin-top: 20px; color: var(--color-primary-dark); text-decoration: none; font-size: 0.95rem; }
+        
+        /* Två kolumner för Namn/Lösenord */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) {
+            .role-selection { flex-direction: column; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="logo">Tenant</a> 
+        <nav>
+            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Meny">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+    
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-content">
+            <button class="close-btn" onclick="toggleMenu()">&times;</button>
+            
+            <section class="menu-section" id="authSection">
+                </section>
+            
+            <section class="menu-section">
+                <a href="index.html" class="menu-link primary-link">Startsida</a>
+                <a href="login_selection.html" class="menu-link">Logga in</a>
+                <a href="register.html" class="menu-link secondary-link">Registrera dig</a>
+            </section>
+
+            <section class="menu-section">
+                <h3 class="toggle-country" id="countryToggle">
+                    Land / Språk 
+                    <i class="fas fa-chevron-down"></i>
+                </h3>
+                <ul class="country-selector" id="countryList">
+                    <li data-country="SE">🇸🇪 Sverige</li>
+                    <li data-country="NO">🇳🇴 Norge</li>
+                    <li data-country="DK">🇩🇰 Danmark</li>
+                    <li data-country="FI">🇫🇮 Finland</li>
+                    <li data-country="IS">🇮🇸 Island</li>
+                </ul>
+            </section>
+        </div>
+    </aside>
+
+    <main class="register-container">
+        <div class="register-box">
+            <h1 data-translation-key="registerHeader">Skapa ditt Tenant-konto</h1>
+            <p class="subtitle" data-translation-key="registerSubtitle">Bli en del av Nordens ledande plattform för hyresbostäder. Välj din roll för att komma igång.</p>
+            
+            <form id="registrationForm" action="#" onsubmit="return false;">
+                
+                <section class="form-section">
+                    <h2 data-translation-key="step1Title">1. Välj Kontotyp</h2>
+                    <div class="role-selection">
+                        <div class="role-option" data-role="tenant" onclick="selectRole('tenant', this)">
+                            <i class="fas fa-user-alt"></i>
+                            <h3 data-translation-key="tenantRoleTitle">Hyresgäst</h3>
+                            <p style="font-size: 0.85rem; color: #777;" data-translation-key="tenantRoleDesc">Sök boende, hantera avtal & hyror.</p>
+                        </div>
+                        <div class="role-option" data-role="landlord" onclick="selectRole('landlord', this)">
+                            <i class="fas fa-building"></i>
+                            <h3 data-translation-key="landlordRoleTitle">Uthyrare</h3>
+                            <p style="font-size: 0.85rem; color: #777;" data-translation-key="landlordRoleDesc">Publicera annonser & hantera fastigheter.</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedRole" name="role" required>
+                </section>
+
+                <section class="form-section" style="margin-top: 40px;">
+                    <h2 data-translation-key="step2Title">2. Kontouppgifter</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" data-translation-key="firstNameLabel">Förnamn</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" data-translation-key="lastNameLabel">Efternamn</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" data-translation-key="emailLabel">E-postadress</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password" data-translation-key="passwordLabel">Lösenord</label>
+                            <input type="password" id="password" placeholder="Minst 8 tecken" required minlength="8">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword" data-translation-key="confirmPasswordLabel">Bekräfta Lösenord</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="text-align: center; margin-top: 30px;">
+                        <input type="checkbox" id="terms" required style="width: auto; margin-right: 10px;">
+                        <label for="terms" class="checkbox-label" data-translation-key="termsLabel" style="display: inline; font-weight: normal; font-size: 0.9rem;">Jag godkänner <a href="#" style="color: var(--color-primary-dark); text-decoration: underline;">Användarvillkoren</a> och <a href="#" style="color: var(--color-primary-dark); text-decoration: underline;">Integritetspolicyn</a>.</label>
+                    </div>
+
+                    <button type="submit" class="register-btn" data-translation-key="registerBtn" onclick="registerUser()">Slutför Registrering</button>
+                </section>
+                
+                <a href="login.html" class="login-link" data-translation-key="loginLink">Har du redan ett konto? Logga in här.</a>
+            </form>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">&copy; 2025 Tenant | Alla rättigheter reserverade i Norden.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // JS-funktionerna för selectRole och validering är nu samlade i den globala script.js, 
+        // men behålls här för enkelhetens skull om du inte vill flytta dem.
+        
+        function selectRole(role, element) {
+            const options = document.querySelectorAll('.role-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('selectedRole').value = role;
+        }
+
+        function registerUser() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.getElementById('selectedRole').value;
+
+            if (!role) {
+                alert('Fel: Du måste välja en kontotyp (Hyresgäst eller Uthyrare).');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Fel: Lösenorden matchar inte.');
+                return;
+            }
+            
+            alert('Registrering skickad för roll: ' + role); 
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            registerUser();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+/* Grundläggande Återställning och Färgdefinitioner */
+:root {
+    --color-primary: #90EE90; /* Ljusgrön accentfärg */
+    --color-primary-dark: #64C064; /* Mörkare grön vid hover */
+    --color-white: #ffffff;
+    --color-background: #f4f4f9; /* Mycket svagt grå bakgrund */
+    --color-text: #333;
+    --color-dark-text: #1a1a1a;
+    --color-secondary: #007bff; /* Blå sekundär färg */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: var(--color-white); 
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* --- Header / Navigering --- */
+.main-header {
+    background-color: var(--color-white);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--color-primary-dark);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Hamburgerikon */
+.hamburger-icon {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+/* --- Sidomeny (Hamburger-meny) --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px; 
+    height: 100%;
+    background-color: var(--color-background);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(100%); 
+    transition: transform 0.3s ease-in-out;
+    z-index: 2000;
+}
+
+.sidebar.open {
+    transform: translateX(0); 
+}
+
+.sidebar-content {
+    padding: 20px;
+}
+
+.close-btn {
+    font-size: 2rem;
+    background: none;
+    border: none;
+    color: var(--color-text);
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+}
+
+.menu-section {
+    margin-bottom: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.menu-section h3 {
+    margin-bottom: 15px;
+    color: var(--color-primary-dark);
+}
+
+.menu-section h3.toggle-country {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0; 
+    padding-bottom: 15px; 
+}
+
+.country-selector {
+    list-style: none;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.country-selector.show {
+    max-height: 300px; 
+    padding-top: 15px; 
+}
+
+.country-selector li {
+    padding: 8px 0;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.country-selector li:hover {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.menu-link {
+    display: block;
+    text-decoration: none;
+    padding: 10px 0;
+    color: var(--color-text);
+    transition: color 0.2s;
+}
+
+.menu-link:hover {
+    color: var(--color-primary);
+}
+
+.primary-link {
+    font-weight: bold;
+}
+
+/* --- HERO SLIDER (Bildrulle) --- */
+.hero-slider {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto 40px auto; /* Ändrade marginalen för att vara direkt under header */
+    overflow: hidden;
+    border-radius: 0 0 12px 12px; /* Rundar bara bottenhörnen */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.slider-title {
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    z-index: 50;
+    color: var(--color-white);
+    font-size: 2rem;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.slider-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 400px; 
+}
+
+.slider-item {
+    min-width: 100%;
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end; 
+    padding: 40px 5%;
+    color: var(--color-white);
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+/* **NYTT** Stilar för Automatisk Bildrulle (Prickar) */
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: var(--color-primary);
+    transform: scale(1.2);
+}
+
+.slide-content {
+    z-index: 10;
+    max-width: 600px;
+}
+
+.slide-tag {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    font-weight: bold;
+    padding: 5px 15px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.slide-content h3 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.slide-content p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.slide-btn {
+    display: inline-block;
+    background-color: var(--color-secondary); 
+    color: var(--color-white);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.slide-btn:hover {
+    background-color: #0056b3; 
+}
+
+
+/* --- NY HUVUDLAYOUT (Sökrutan till Vänster) --- */
+.page-layout-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Fast bredd för sökruta, resten för innehåll */
+    gap: 30px;
+}
+
+/* Sökrutan - Liten Box till Vänster */
+.sidebar-search-box {
+    background-color: var(--color-background);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    height: fit-content; /* Se till att boxen inte blir för hög */
+}
+
+.search-box-title {
+    font-size: 1.5rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Anpassa sökformuläret för vertikal layout i sidoboxen */
+.main-search-form.vertical-form {
+    display: block; /* Tar bort flexbox-layouten */
+    gap: 0;
+}
+
+.search-form-section { /* Behåller denna för bakåtkompatibilitet och allmän styling */
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.search-input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 15px; /* Skapa vertikalt mellanrum */
+    padding: 5px;
+}
+
+.search-input-group i {
+    color: var(--color-primary-dark);
+    padding: 0 10px;
+}
+
+.search-main-input {
+    flex-grow: 1;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.filter-group {
+    flex: none; /* Överskriver flex: 1 1 100% */
+    display: block; /* Återställ till standard block-display */
+    margin-bottom: 15px;
+    padding: 0;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-dark-text);
+    font-size: 0.9rem;
+}
+
+.filter-group select, .filter-group input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+.price-filter {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.price-filter label {
+    margin-bottom: 5px;
+}
+
+.price-filter div { /* Wrapper för min/max input */
+    display: flex;
+    gap: 10px;
+}
+
+.price-filter input {
+    width: 50%;
+}
+
+.search-btn {
+    width: 100%; /* Gör knappen fullbredd i boxen */
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: var(--color-dark-text);
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.search-btn:hover {
+    background-color: var(--color-primary-dark);
+}
+
+/* Huvudinnehåll till höger */
+.listing-main-content {
+    padding: 0; /* Tar bort extra padding */
+}
+
+/* --- Annonslista & Cards --- */
+.listing-grid-section, .upcoming-listings-section {
+    margin-bottom: 40px;
+    padding: 0;
+}
+
+.section-header {
+    font-size: 1.8rem;
+    color: var(--color-dark-text);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 5px;
+}
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.listing-card {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: var(--color-text);
+    display: block;
+}
+
+.listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-image-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: #999;
+}
+
+.listing-card:nth-child(1) .card-image-placeholder {
+    background: url('https://picsum.photos/400/200?random=11') center/cover no-repeat;
+    color: transparent;
+}
+.listing-card:nth-child(2) .card-image-placeholder {
+    background: url('https://picsum.photos/400/200?random=12') center/cover no-repeat;
+    color: transparent;
+}
+.listing-card:nth-child(3) .card-image-placeholder {
+    background: url('https://picsum.photos/400/200?random=13') center/cover no-repeat;
+    color: transparent;
+}
+/* Osv. för fler kort */
+
+.card-info {
+    padding: 15px;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    color: var(--color-dark-text);
+    margin-bottom: 5px;
+}
+
+.card-details {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.card-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--color-primary-dark);
+    text-align: right;
+}
+
+.upcoming-card .card-price {
+    color: #999;
+    font-weight: normal;
+    font-size: 1rem;
+}
+
+.load-more-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.load-more-btn:hover {
+    background-color: #e9e9e9;
+}
+
+
+/* --- Partnersidan specifik CSS --- */
+.partners-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.partner-card {
+    background-color: var(--color-white);
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: var(--color-text);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.partner-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.partner-card i {
+    font-size: 3rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 15px;
+}
+
+.partner-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.partner-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* --- Sidfot (Footer) --- */
+.main-footer {
+    background-color: #333; 
+    color: #fff;
+    padding: 30px 5%;
+    font-size: 0.9rem;
+    border-top: 5px solid var(--color-primary-dark);
+    margin-top: 50px; /* Lägger till lite marginal uppåt */
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1 1 200px; 
+}
+
+.footer-section h4 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #555;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+
+.footer-section ul li a:hover {
+    color: var(--color-white);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-icons a {
+    color: var(--color-white);
+    font-size: 1.5rem;
+    transition: color 0.2s;
+}
+
+.social-icons a:hover {
+    color: var(--color-primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    color: #999;
+}
+
+/* --- Media Queries för responsiv design --- */
+@media (max-width: 1024px) {
+    /* Anpassning för iPad/Små Laptops */
+    .page-layout-container {
+        grid-template-columns: 1fr; /* Går till en kolumn */
+        padding: 0 20px;
+    }
+
+    .sidebar-search-box {
+        margin-bottom: 30px;
+        padding: 20px;
+    }
+    
+    .listing-main-content {
+        padding: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Anpassning för Mobil & Surfplatta */
+    .main-header {
+        padding: 10px 20px;
+    }
+
+    .hero-slider {
+        margin: 0 auto 30px auto;
+        border-radius: 0;
+    }
+
+    .slider-title {
+        font-size: 1.5rem;
+    }
+    
+    .slider-container {
+        height: 300px; /* Gör slidern kortare på mobil */
+    }
+
+    .slide-content h3 {
+        font-size: 1.8rem;
+    }
+
+    .slide-content p {
+        font-size: 1rem;
+    }
+
+    .page-layout-container {
+        padding: 0 20px;
+    }
+
+    .search-input-group, .filter-group, .price-filter {
+        /* Standardiserar vertikal layout för mobil */
+        display: block; 
+    }
+    
+    .price-filter div {
+        display: flex;
+    }
+    
+    .search-btn {
+        margin-top: 15px;
+    }
+
+    .listing-grid {
+        grid-template-columns: 1fr; /* En kolumn på mobil */
+        gap: 20px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .footer-section {
+        flex: 1 1 auto; 
+    }
+    
+    .section-header {
+        font-size: 1.5rem;
+    }
+}

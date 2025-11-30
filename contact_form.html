@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant - Skicka Intresseanmälan</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .contact-container { min-height: 90vh; }
+        .contact-form-area { max-width: 600px; }
+        .contact-form-area h1 { text-align: center; color: var(--color-primary-dark); margin-bottom: 25px; font-size: 2rem; }
+        .form-info { text-align: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #ddd; color: #666; }
+        .form-group { margin-bottom: 20px; }
+        .form-group textarea { min-height: 150px; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="logo">Tenant</a> 
+        <nav>
+            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Meny">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-content">
+            <button class="close-btn" onclick="toggleMenu()">&times;</button>
+            <section class="menu-section">
+                <h3 class="toggle-country" id="countryToggle">
+                    Land / Språk 
+                    <i class="fas fa-chevron-down"></i>
+                </h3>
+                <ul class="country-selector" id="countryList">
+                    <li data-country="SE">🇸🇪 Sverige</li>
+                    <li data-country="NO">🇳🇴 Norge</li>
+                    <li data-country="DK">🇩🇰 Danmark</li>
+                    <li data-country="FI">🇫🇮 Finland</li>
+                    <li data-country="IS">🇮🇸 Island</li>
+                </ul>
+            </section>
+            <section class="menu-section">
+                <a href="login.html" class="menu-link primary-link">Logga in</a>
+                <a href="register.html" class="menu-link secondary-link">Registrera dig</a>
+                <a href="about.html" class="menu-link">Om oss</a>
+                <a href="news.html" class="menu-link">Nyheter</a>
+            </section>
+        </div>
+    </aside>
+
+    <main class="contact-container">
+        
+        <section class="contact-form-area">
+            <h1>Skicka Intresseanmälan</h1>
+            
+            <p class="form-info">Du kontaktar uthyraren för **Ljus och modern lägenhet i Södermalm**.</p>
+            
+            <form>
+                <div class="form-group">
+                    <label for="name">Ditt fullständiga namn *</label>
+                    <input type="text" id="name" required placeholder="För- och efternamn">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-postadress *</label>
+                    <input type="email" id="email" required placeholder="din.epost@exempel.se">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefonnummer</label>
+                    <input type="tel" id="phone" placeholder="Inkludera landskod (t.ex. +46)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Ditt meddelande till uthyraren *</label>
+                    <textarea id="message" required placeholder="Berätta kort om dig själv och varför du är intresserad av boendet."></textarea>
+                </div>
+                
+                <p style="font-size: 0.9rem; color: #777; margin-bottom: 10px;">* Obligatoriska fält</p>
+
+                <button type="submit" class="submit-btn" onclick="alert('Din intresseanmälan har skickats till uthyraren!')">Skicka Ansökan</button>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section"><h4>Tenant</h4><ul><li><a href="about.html">Om oss</a></li><li><a href="news.html">Nyheter & Blogg</a></li><li><a href="#">Lediga Jobb</a></li><li><a href="#">Kontakta Oss</a></li></ul></div>
+            <div class="footer-section"><h4>Hjälp & Support</h4><ul><li><a href="#">Vanliga Frågor (FAQ)</a></li><li><a href="#">Användarvillkor</a></li><li><a href="#">Integritetspolicy</a></li><li><a href="#">Trust & Säkerhet</a></li></ul></div>
+            <div class="footer-section"><h4>För Uthyrare</h4><ul><li><a href="landlord_dashboard.html">Kontrollpanel</a></li><li><a href="#">Priser & Paket</a></li><li><a href="#">Lägg ut Annons</a></li></ul></div>
+            <div class="footer-section"><h4>Följ Oss</h4><div class="social-icons"><a href="#" aria-label="Länk till Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Länk till Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Länk till LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+        </div>
+        <div class="footer-bottom">&copy; 2025 Tenant | Alla rättigheter reserverade i Norden.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

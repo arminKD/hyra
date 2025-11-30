@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant - Om oss</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .about-container { padding: 40px 5%; max-width: 900px; margin: 0 auto; }
+        .about-container h1 { text-align: center; color: var(--color-primary-dark); margin-bottom: 30px; font-size: 2.5rem; }
+        .section-box { background-color: var(--color-background); padding: 30px; margin-bottom: 30px; border-radius: 8px; border-left: 5px solid var(--color-primary); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); }
+        .section-box h2 { color: #444; margin-bottom: 15px; font-size: 1.8rem; }
+        .section-box p, .section-box ul { font-size: 1.1rem; line-height: 1.8; color: #555; }
+        .team-section { text-align: center; }
+        .team-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
+        .team-member { text-align: center; max-width: 150px; }
+        .team-member i { font-size: 3rem; color: var(--color-primary); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="logo">Tenant</a> 
+        <nav>
+            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Meny">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-content">
+            <button class="close-btn" onclick="toggleMenu()">&times;</button>
+            
+            <section class="menu-section">
+                </section>
+
+            <section class="menu-section">
+                <a href="index.html" class="menu-link primary-link">Hem</a>
+                <a href="partners.html" class="menu-link">Samarbetspartners</a>
+                <a href="about.html" class="menu-link secondary-link">Om oss</a>
+                <a href="news.html" class="menu-link">Nyheter & Blogg</a>
+            </section>
+            
+            <section class="menu-section">
+                <h3 class="toggle-country" id="countryToggle">
+                    Land / Språk 
+                    <i class="fas fa-chevron-down"></i>
+                </h3>
+                <ul class="country-selector" id="countryList">
+                    <li data-country="SE">🇸🇪 Sverige</li>
+                    <li data-country="NO">🇳🇴 Norge</li>
+                    <li data-country="DK">🇩🇰 Danmark</li>
+                </ul>
+            </section>
+        </div>
+    </aside>
+
+    <main>
+        <div class="about-container">
+            <h1>Om Tenant</h1>
+            
+            <div class="section-box">
+                <h2>Vår Vision</h2>
+                <p>Tenant grundades med en enkel idé: att göra hyresmarknaden i Norden enklare, säkrare och mer transparent för både hyresgäster och uthyrare. Vi strävar efter att vara den mest betrodda plattformen för bostadsuthyrning.</p>
+            </div>
+            
+            <div class="section-box">
+                <h2>Vad Vi Erbjuder</h2>
+                <ul>
+                    <li>**Verifierade Annonser:** Alla uthyrare på vår plattform måste genomgå en verifieringsprocess.</li>
+                    <li>**Digitala Avtal:** Säker och enkel signering av hyreskontrakt online.</li>
+                    <li>**Support dygnet runt:** Vi finns här för att hjälpa till med allt från tekniska problem till hyrestvister.</li>
+                </ul>
+            </div>
+
+            <div class="section-box team-section">
+                <h2>Vårt Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <i class="fas fa-user-tie"></i>
+                        <p>VD & Grundare</p>
+                    </div>
+                    <div class="team-member">
+                        <i class="fas fa-code"></i>
+                        <p>Teknisk chef</p>
+                    </div>
+                    <div class="team-member">
+                        <i class="fas fa-handshake"></i>
+                        <p>Partnerskapsansvarig</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </main>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section"><h4>Tenant</h4><ul><li><a href="about.html">Om oss</a></li><li><a href="news.html">Nyheter & Blogg</a></li><li><a href="#">Lediga Jobb</a></li><li><a href="#">Kontakta Oss</a></li></ul></div>
+            <div class="footer-section"><h4>Hjälp & Support</h4><ul><li><a href="#">Vanliga Frågor (FAQ)</a></li><li><a href="#">Användarvillkor</a></li><li><a href="#">Integritetspolicy</a></li><li><a href="#">Trust & Säkerhet</a></li></ul></div>
+            <div class="footer-section"><h4>För Uthyrare</h4><ul><li><a href="landlord_dashboard.html">Kontrollpanel</a></li><li><a href="#">Priser & Paket</a></li><li><a href="#">Lägg ut Annons</a></li></ul></div>
+            <div class="footer-section"><h4>Följ Oss</h4><div class="social-icons"><a href="#" aria-label="Länk till Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Länk till Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Länk till LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Tenant | Alla rättigheter reserverade i Norden.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

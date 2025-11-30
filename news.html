@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant - Nyheter</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .news-container { padding: 40px 5%; max-width: 900px; margin: 0 auto; }
+        .news-container h1 { text-align: center; color: var(--color-primary-dark); margin-bottom: 30px; font-size: 2.5rem; }
+        .news-list { display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
+        .news-card { background-color: var(--color-white); border: 1px solid #eee; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); transition: transform 0.2s, box-shadow 0.2s; overflow: hidden; }
+        .news-card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); }
+        .news-image { height: 200px; background-size: cover; background-position: center; }
+        .news-content { padding: 20px; }
+        .news-content small { color: var(--color-primary-dark); font-weight: bold; display: block; margin-bottom: 5px; }
+        .news-content h2 { font-size: 1.5rem; margin-bottom: 10px; color: #444; }
+        .news-read-more { display: inline-block; margin-top: 15px; color: var(--color-primary-dark); font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="logo">Tenant</a> 
+        <nav>
+            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Meny">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+    
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-content">
+            <button class="close-btn" onclick="toggleMenu()">&times;</button>
+            
+            <section class="menu-section">
+                </section>
+            
+            <section class="menu-section">
+                <a href="index.html" class="menu-link primary-link">Hem</a>
+                <a href="partners.html" class="menu-link">Samarbetspartners</a>
+                <a href="about.html" class="menu-link">Om oss</a>
+                <a href="news.html" class="menu-link secondary-link">Nyheter & Blogg</a>
+            </section>
+
+            <section class="menu-section">
+                <h3 class="toggle-country" id="countryToggle">
+                    Land / Språk 
+                    <i class="fas fa-chevron-down"></i>
+                </h3>
+                <ul class="country-selector" id="countryList">
+                    <li data-country="SE">🇸🇪 Sverige</li>
+                    <li data-country="NO">🇳🇴 Norge</li>
+                    <li data-country="DK">🇩🇰 Danmark</li>
+                </ul>
+            </section>
+        </div>
+    </aside>
+
+    <main>
+        <div class="news-container">
+            <h1>Nyheter & Blogg</h1>
+            
+            <div class="news-list">
+                
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('bostad1.jpg');"></div>
+                    <div class="news-content">
+                        <small>2025-04-10</small>
+                        <h2>Så påverkar Riksbanken hyresmarknaden</h2>
+                        <p>En djupdykning i hur de senaste räntebesluten formar prisbilden för hyresrätter i Stockholm och Göteborg.</p>
+                        <a href="#" class="news-read-more">Läs mer &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('bostad2.jpg');"></div>
+                    <div class="news-content">
+                        <small>2025-03-25</small>
+                        <h2>Nytt samarbete med SecureRent Solutions</h2>
+                        <p>Vi stärker tryggheten! Vår nya partner garanterar säkrare verifiering för alla uthyrare och hyresgäster.</p>
+                        <a href="#" class="news-read-more">Läs mer &rarr;</a>
+                    </div>
+                </article>
+                
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('bostad3.jpg');"></div>
+                    <div class="news-content">
+                        <small>2025-03-01</small>
+                        <h2>Topp 5: De hetaste områdena i Köpenhamn just nu</h2>
+                        <p>Vilka stadsdelar drar flest hyresgäster? Vi tittar närmare på trenderna i Danmarks huvudstad.</p>
+                        <a href="#" class="news-read-more">Läs mer &rarr;</a>
+                    </div>
+                </article>
+                
+            </div>
+        </div>
+    </main>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section"><h4>Tenant</h4><ul><li><a href="about.html">Om oss</a></li><li><a href="news.html">Nyheter & Blogg</a></li><li><a href="#">Lediga Jobb</a></li><li><a href="#">Kontakta Oss</a></li></ul></div>
+            <div class="footer-section"><h4>Hjälp & Support</h4><ul><li><a href="#">Vanliga Frågor (FAQ)</a></li><li><a href="#">Användarvillkor</a></li><li><a href="#">Integritetspolicy</a></li><li><a href="#">Trust & Säkerhet</a></li></ul></div>
+            <div class="footer-section"><h4>För Uthyrare</h4><ul><li><a href="landlord_dashboard.html">Kontrollpanel</a></li><li><a href="#">Priser & Paket</a></li><li><a href="#">Lägg ut Annons</a></li></ul></div>
+            <div class="footer-section"><h4>Följ Oss</h4><div class="social-icons"><a href="#" aria-label="Länk till Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Länk till Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Länk till LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+        </div>
+        <div class="footer-bottom">&copy; 2025 Tenant | Alla rättigheter reserverade i Norden.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

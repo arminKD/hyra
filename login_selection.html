@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant - Logga in</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .login-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 85vh; padding: 20px; }
+        .login-box { background-color: var(--color-background); padding: 40px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); width: 100%; max-width: 400px; text-align: center; }
+        .login-box h1 { color: var(--color-primary-dark); margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #444; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        .login-btn { width: 100%; padding: 15px; background-color: var(--color-primary); color: var(--color-dark-text); border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background-color 0.3s; margin-top: 10px; }
+        .login-btn:hover { background-color: var(--color-primary-dark); color: var(--color-white); }
+        .register-link { display: block; margin-top: 20px; color: var(--color-primary-dark); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="logo">Tenant</a> 
+        <nav>
+            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Meny">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+    
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-content">
+            <button class="close-btn" onclick="toggleMenu()">&times;</button>
+            
+            <section class="menu-section">
+                </section>
+            
+            <section class="menu-section">
+                <a href="index.html" class="menu-link primary-link">Hem</a>
+                <a href="login_selection.html" class="menu-link secondary-link">Logga in (Välj Roll)</a>
+                <a href="register.html" class="menu-link">Registrera dig</a>
+            </section>
+
+            <section class="menu-section">
+                <h3 class="toggle-country" id="countryToggle">
+                    Land / Språk 
+                    <i class="fas fa-chevron-down"></i>
+                </h3>
+                <ul class="country-selector" id="countryList">
+                    <li data-country="SE">🇸🇪 Sverige</li>
+                    <li data-country="NO">🇳🇴 Norge</li>
+                    <li data-country="DK">🇩🇰 Danmark</li>
+                </ul>
+            </section>
+        </div>
+    </aside>
+
+    <main class="login-container">
+        <div class="login-box">
+            <h1>Logga in på Tenant</h1>
+            <form action="#" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="username">Användarnamn/E-post</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Lösenord</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button type="submit" class="login-btn" onclick="logIn('tenant')">Logga in</button>
+                <a href="register.html" class="register-link">Har du inget konto? Registrera dig här.</a>
+            </form>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">&copy; 2025 Tenant | Alla rättigheter reserverade i Norden.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
